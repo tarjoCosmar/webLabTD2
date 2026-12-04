@@ -1,0 +1,53 @@
+# Publica el sitio en labtd2.com cada vez que se suben cambios a la rama main.
+# Solo sube los archivos que cambiaron. Nunca borra del servidor archivos que
+# no estén en el repositorio (por ejemplo, la carpeta pdf/).
+#
+# Necesita 4 "secrets" en GitHub (Settings > Secrets and variables > Actions):
+#   FTP_SERVER    altar3.redanonima.com  (nombre real del servidor: así el
+#                 certificado de la conexión cifrada es válido; con
+#                 ftp.labtd2.com la conexión segura falla)
+#   FTP_USERNAME  usuario FTP
+#   FTP_PASSWORD  contraseña FTP
+#   FTP_DIR       carpeta del sitio en el servidor, terminada en "/" (ej.: public_html/)
+
+name: Publicar en labtd2.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite publicar a mano desde la pestaña "Actions"
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Subir por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          protocol: ftps
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .vscode/**
+            node_modules/**
+            __MACOSX/**
+            **/_notes/**
+            scss/**
+            **/*.psd
+            **/desktop.ini
+            **/Thumbs.db
+            **/.DS_Store
+            .ftpquota
+            README.md
