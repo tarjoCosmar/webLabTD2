@@ -1,11 +1,13 @@
 <!doctype html>
-<html>
+<html lang="es">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="google-site-verification" content="NVJH27O-HC-slZJcmilpHu5SJ2MFmz6fEJpca56-RLo" />
 
-        <title>LabTD2_tienda</title>
+        <title>Tienda | Laboratorio Teatral D2 – Libros, funciones y talleres</title>
+        <meta name="description" content="Tienda del Laboratorio Teatral D2 (Macas, Ecuador): libros infantiles impresos y digitales, funciones de títeres y talleres para escuelas y eventos. Envíos a todo Ecuador e internacionales.">
+
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-YNT271NSJK"></script>
         <script>
@@ -17,25 +19,24 @@
         </script>
 
         <link rel="icon" href="favicon.png" type="image/png">
-        <link rel="shortcut icon" href="favicon.ico" type="img/x-icon">
+        <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 
-        <link href='http://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
-        <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,300,800italic,700italic,600italic,400italic,300italic,800,700,600' rel='stylesheet' type='text/css'>
+        <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+        <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,800italic,700italic,600italic,400italic,300italic,800,700,600' rel='stylesheet' type='text/css'>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
         <link href="css/bootstrap.css" rel="stylesheet" type="text/css">
         <link href="css/style.css" rel="stylesheet" type="text/css">
         <link href="css/font-awesome.css" rel="stylesheet" type="text/css">
         <link href="css/responsive.css" rel="stylesheet" type="text/css">
         <link href="css/animate.css" rel="stylesheet" type="text/css">
+        <link href="css/tienda.css" rel="stylesheet" type="text/css">
 
         <script type="text/javascript" src="js/jquery.1.8.3.min.js"></script>
         <script type="text/javascript" src="js/bootstrap.js"></script>
         <script type="text/javascript" src="js/jquery-scrolltofixed.js"></script>
         <script type="text/javascript" src="js/jquery.easing.1.3.js"></script>
-        <script type="text/javascript" src="js/jquery.isotope.js"></script>
         <script type="text/javascript" src="js/wow.js"></script>
-        <script type="text/javascript" src="js/classie.js"></script>
-
     </head>
     <body>
 
@@ -48,8 +49,8 @@
                         <li><a href="nosotros.html">Nosotros</a></li>
                         <li><a href="Proyecto_actual.html">Proyecto Actual</a></li>
                         <li class="small-logo">
-                            <a href="#billboard">
-                                <img src="img/small-logo.png" alt="Logo del Laboratorio teatral D2"> 
+                            <a href="#tienda">
+                                <img src="img/small-logo.png" alt="Logo del Laboratorio teatral D2">
                             </a>
                         </li>
                         <li><a href="tienda.html">Tienda</a></li>
@@ -57,130 +58,113 @@
                         <li><a href="contacto.html">Contactos</a></li>
                     </ul>
                     <ul class="main-nav_mobile">
-                        <li><a class="logo_mobile" href="#"><img src="img/logo_nav1.png" alt=""></a></li>
-                        <li><a class="res-nav_click" href="#"><i class="fa-bars"></i></a></li>
-                    </ul>              
-                </div>       
+                        <li><a class="logo_mobile" href="#tienda"><img src="img/logo_nav1.png" alt="Logo Laboratorio Teatral D2"></a></li>
+                        <li><a class="res-nav_click" href="#" aria-label="Abrir menú"><i class="fas fa-bars"></i></a></li>
+                    </ul>
+                </div>
             </nav><!--main-nav-end-->
 
-            <section class="main-section paddind" id="Portfolio"><!--main-section-start-->
-	            <div class="container">
-                    <div id="my-store-109955501"></div>
-                    <div>
-                        <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?109955501&data_platform=code&data_date=2024-11-09" charset="utf-8"></script><script type="text/javascript"> xProductBrowser("categoriesPerRow=3","views=grid(20,3) list(60) table(60)","categoryView=grid","searchView=list","id=my-store-109955501");</script>
+            <section class="main-section tienda-intro" id="tienda"><!--tienda-start-->
+                <div class="container">
+                    <h2>Tienda D2</h2>
+                    <h6>Libros, funciones y talleres hechos en la Amazonía ecuatoriana. Cada compra apoya al arte independiente.</h6>
+
+                    <div class="tienda-filtros" id="tienda-filtros" role="group" aria-label="Filtrar productos"></div>
+                    <div class="tienda-grid" id="tienda-grid"></div>
+                </div>
+            </section><!--tienda-end-->
+
+            <section class="tienda-info" id="como-comprar"><!--como-comprar-start-->
+                <div class="container">
+                    <h2>¿Cómo comprar?</h2>
+                    <h6>Sin registros ni carritos: hablas directamente con nosotros.</h6>
+
+                    <div class="tienda-pasos">
+                        <div class="paso">
+                            <span class="paso-num">1</span>
+                            <h4>Elige</h4>
+                            <p>Toca «Pedir por WhatsApp» en el producto que te guste. El mensaje ya va escrito.</p>
+                        </div>
+                        <div class="paso">
+                            <span class="paso-num">2</span>
+                            <h4>Confirmamos</h4>
+                            <p>Te respondemos con el total, incluido el envío a tu ciudad o país.</p>
+                        </div>
+                        <div class="paso">
+                            <span class="paso-num">3</span>
+                            <h4>Pagas</h4>
+                            <p>Por transferencia, Deuna o PayPal, como te resulte más cómodo.</p>
+                        </div>
+                        <div class="paso">
+                            <span class="paso-num">4</span>
+                            <h4>Recibes</h4>
+                            <p>Enviamos tu pedido. Los libros digitales llegan por correo o WhatsApp.</p>
+                        </div>
                     </div>
-                    <div id="my-categories-109955501"></div>
-                    <div>
-                        <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?109955501&data_platform=code&data_date=2024-11-09" charset="utf-8"></script>
-                        <script type="text/javascript"> xCategoriesV2("id=my-categories-109955501"); </script>
+
+                    <h2>Formas de pago</h2>
+                    <div class="tienda-pagos">
+                        <div class="pago">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            <h4>WhatsApp</h4>
+                            <p>Coordina tu pedido y resuelve tus dudas directamente con nosotros.</p>
+                        </div>
+                        <div class="pago" id="pago-qr">
+                            <i class="fas fa-university" aria-hidden="true"></i>
+                            <h4>Transferencia o Deuna</h4>
+                        </div>
+                        <div class="pago">
+                            <i class="fab fa-paypal" aria-hidden="true"></i>
+                            <h4>PayPal</h4>
+                            <p>Paga con tarjeta de crédito o débito desde cualquier país. Te enviamos el enlace de pago por WhatsApp.</p>
+                        </div>
                     </div>
-                    <div class="ec-cart-widget"></div>
-                    <div>
-                        <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?109955501&data_platform=code&data_date=2024-11-09" charset="utf-8"></script>
-                        <script type="text/javascript">Ecwid.init();</script>
-                    </div>      
-	            </div>
-            </section><!--main-section-end-->
+
+                    <p class="tienda-envios">
+                        <i class="fas fa-truck" aria-hidden="true"></i>
+                        Envíos a todo Ecuador. Envíos internacionales: el costo se cotiza aparte según el país.<br>
+                        ¿Tienes una pregunta? <a id="wa-general" href="contacto.html" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.
+                    </p>
+                </div>
+            </section><!--como-comprar-end-->
 
             <footer class="footer"><!--copyright-©-->
-                <div class="container">
-                    <div class="footer-logo"><a href="#"><img src="img/footer-logo.png" alt=""></a></div>
-                    <span class="copyright">Diseñadfo por Mk-sistem <a href="#">Tecnología</a>&nbsp; 2024 .</span>
+                <div class="container-social">
+                    <ul class="social-link">
+                        <li class="instagram"><a href="https://www.instagram.com/marcos_chamorro_mera/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                        <li class="facebook"><a href="https://www.facebook.com/pages/D2/665190513612321?ref=hl" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
+                        <li class="gplus"><a href="https://www.youtube.com/@MrMarcosChamorro" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                        <li class="tiktok"><a href="https://www.tiktok.com/@labtd2" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a></li>
+                        <li class="twitter">
+                            <a href="https://x.com/MarcosChamorroM" target="_blank" rel="noopener"><img src="img/new-twitter-logo.svg" class="twitter-icon" alt="X (Twitter)"></a>
+                        </li>
+                    </ul>
+
+                    <div class="footer-logo"><a href="index.html"><img src="img/footer-logo.png" alt="Laboratorio Teatral D2"></a></div>
+                    <span class="copyright">Diseñado por Mk-sistem <a href="#">Tecnología</a> 2024.</span>
                 </div>
             </footer><!--copyrigth-end-->
         </div>
 
+        <script src="js/productos.js"></script>
+        <script src="js/tienda.js"></script>
+
         <script type="text/javascript">
-            $(document).ready(function(e) {
-            $('#test').scrollToFixed();
-            $('.res-nav_click').click(function(){
-            $('.main-nav').slideToggle();
-            return false    
+            $(document).ready(function() {
+                $('#test').scrollToFixed();
+                $('.res-nav_click').click(function(){
+                    $('.main-nav').slideToggle();
+                    return false;
+                });
+                $('.main-nav li a[href^="#"]').on('click', function(event){
+                    var target = $($(this).attr('href'));
+                    if (target.length) {
+                        $('html, body').stop().animate({ scrollTop: target.offset().top - 102 }, 1500, 'easeInOutExpo');
+                        event.preventDefault();
+                    }
+                });
             });
-            });      
+            new WOW({ animateClass: 'animated', offset: 100 }).init();
         </script>
-
-        <script>
-         wow = new WOW(
-          {
-            animateClass: 'animated',
-            offset:       100
-            }
-         );
-            wow.init();
-            document.getElementById('').onclick = function() {
-            var section = document.createElement('section');
-            section.className = 'wow fadeInDown';
-            this.parentNode.insertBefore(section, this);
-            };
-        </script>
-
-        <script type="text/javascript">
-	$(window).load(function(){
-		
-		$('.main-nav li a').bind('click',function(event){
-			var $anchor = $(this);
-			
-			$('html, body').stop().animate({
-				scrollTop: $($anchor.attr('href')).offset().top - 102
-			}, 1500,'easeInOutExpo');
-			/*
-			if you don't want to use the easing effects:
-			$('html, body').stop().animate({
-				scrollTop: $($anchor.attr('href')).offset().top
-			}, 1000);
-			*/
-			event.preventDefault();
-		});
-	})
-        </script>
-
-        <script type="text/javascript">
-
-$(window).load(function(){
-  
-  
-  var $container = $('.portfolioContainer'),
-      $body = $('body'),
-      colW = 375,
-      columns = null;
-
-  
-  $container.isotope({
-    // disable window resizing
-    resizable: true,
-    masonry: {
-      columnWidth: colW
-    }
-  });
-  
-  $(window).smartresize(function(){
-    // check if columns has changed
-    var currentColumns = Math.floor( ( $body.width() -30 ) / colW );
-    if ( currentColumns !== columns ) {
-      // set new column count
-      columns = currentColumns;
-      // apply width to container manually, then trigger relayout
-      $container.width( columns * colW )
-        .isotope('reLayout');
-    }
-    
-  }).smartresize(); // trigger resize to set container width
-  $('.portfolioFilter a').click(function(){
-        $('.portfolioFilter .current').removeClass('current');
-        $(this).addClass('current');
- 
-        var selector = $(this).attr('data-filter');
-        $container.isotope({
-			
-            filter: selector,
-         });
-         return false;
-    });
-  
-});
-
-        </script>
-
     </body>
 </html>

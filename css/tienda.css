@@ -1,0 +1,151 @@
+/* Tienda D2 */
+.tienda-intro { padding: 60px 0 20px; }
+.tienda-intro h6 { margin-bottom: 30px; }
+
+/* Filtros */
+.tienda-filtros {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+	margin: 0 0 35px;
+}
+.filtro {
+	border: 2px solid #7cc576;
+	background: #fff;
+	color: #222;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 14px;
+	padding: 8px 18px;
+	border-radius: 30px;
+	cursor: pointer;
+	transition: all .2s ease;
+}
+.filtro:hover, .filtro:focus { background: #eef8ed; outline: none; }
+.filtro.activo { background: #7cc576; color: #fff; }
+
+/* Rejilla de productos */
+.tienda-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 28px;
+	margin-bottom: 60px;
+}
+.producto {
+	background: #fff;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 4px 18px rgba(0,0,0,.08);
+	display: flex;
+	flex-direction: column;
+	transition: transform .2s ease, box-shadow .2s ease;
+}
+.producto:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+.producto-img {
+	position: relative;
+	aspect-ratio: 4 / 5;
+	background: #f4f4f4;
+	overflow: hidden;
+}
+.producto-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.producto-cat {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	background: rgba(34,34,34,.8);
+	color: #fff;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 12px;
+	padding: 4px 10px;
+	border-radius: 20px;
+}
+.producto-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.producto-body h3 {
+	font-family: 'Montserrat', sans-serif;
+	font-size: 18px;
+	font-weight: 700;
+	color: #222;
+	margin: 0 0 10px;
+	text-align: left;
+}
+.producto-desc { font-size: 14px; color: #555; margin: 0 0 10px; text-align: left; }
+.producto-envio { font-size: 13px; color: #888; margin: 0 0 12px; text-align: left; }
+.producto-precio {
+	font-family: 'Montserrat', sans-serif;
+	font-size: 20px;
+	font-weight: 700;
+	color: #5aa654;
+	margin: auto 0 15px;
+	text-align: left;
+}
+.producto.agotado .producto-img img { filter: grayscale(1); opacity: .6; }
+.producto.agotado .producto-precio { color: #999; }
+
+.producto-acciones { display: flex; flex-direction: column; gap: 8px; }
+.btn-tienda {
+	display: block;
+	text-align: center;
+	padding: 11px 14px;
+	border-radius: 4px;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 14px;
+	color: #fff !important;
+	text-decoration: none !important;
+	transition: background .2s ease;
+}
+.btn-whatsapp { background: #25a35a; }
+.btn-whatsapp:hover, .btn-whatsapp:focus { background: #1d8549; }
+.btn-amazon { background: #232f3e; }
+.btn-amazon:hover, .btn-amazon:focus { background: #ff9900; }
+.btn-paypal { background: #0070ba; }
+.btn-paypal:hover, .btn-paypal:focus { background: #005a96; }
+
+/* Cómo comprar */
+.tienda-info { background: #f7f7f7; padding: 60px 0; }
+.tienda-pasos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 24px;
+	margin-bottom: 50px;
+}
+.paso { text-align: center; padding: 0 10px; }
+.paso-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	background: #7cc576;
+	color: #fff;
+	font-family: 'Montserrat', sans-serif;
+	font-weight: 700;
+	font-size: 20px;
+	margin-bottom: 12px;
+}
+.paso h4, .pago h4 {
+	font-family: 'Montserrat', sans-serif;
+	font-size: 16px;
+	font-weight: 700;
+	color: #222;
+	margin: 0 0 8px;
+}
+.paso p, .pago p { font-size: 14px; color: #555; margin: 0; }
+
+.tienda-pagos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 24px;
+}
+.pago {
+	background: #fff;
+	border-radius: 8px;
+	padding: 24px;
+	box-shadow: 0 2px 10px rgba(0,0,0,.05);
+	text-align: center;
+}
+.pago > i { font-size: 34px; color: #7cc576; margin-bottom: 12px; display: block; }
+.qr-banco { max-width: 200px; width: 100%; margin: 10px auto 8px; display: block; border-radius: 6px; }
+
+.tienda-envios { text-align: center; margin-top: 40px; font-size: 15px; color: #555; }
+.tienda-envios a { color: #5aa654; font-weight: 600; }
