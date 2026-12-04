@@ -55,3 +55,12 @@ jobs:
             **/.DS_Store
             .ftpquota
             README.md
+
+      # Avisa a Bing (y a Yandex, Seznam, Naver) que el sitio cambió, para que
+      # vuelvan a leer las páginas pronto. Es el "IndexNow": la clave está en el
+      # archivo 952e8ce499f5b73025673af71b7d3d85.txt de la raíz del sitio (no borrarlo).
+      - name: Avisar a Bing (IndexNow)
+        continue-on-error: true
+        run: |
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' | sed 's/.*/"&"/' | paste -sd, -)
+          curl -s -o /dev/null -w "IndexNow respondió %{http_code}\n" -X POST "https://api.indexnow.org/indexnow"             -H "Content-Type: application/json; charset=utf-8"             -d "{\"host\":\"labtd2.com\",\"key\":\"952e8ce499f5b73025673af71b7d3d85\",\"keyLocation\":\"https://labtd2.com/952e8ce499f5b73025673af71b7d3d85.txt\",\"urlList\":[$URLS]}"
