@@ -133,3 +133,12 @@
 	  display: none;
   }
 }
+
+/* Menú en una sola línea en pantallas medianas (tabletas y portátiles pequeños) */
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+	.main-nav li a{ margin:17px 20px; }
+}
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+	.main-nav li a{ margin:17px 2px; padding:8px 7px; font-size:12px; }
+	.small-logo{ padding:0 4px; }
+}
