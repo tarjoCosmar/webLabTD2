@@ -348,15 +348,6 @@ color: #fff;
 	font-style:normal;
 }
 .featured-box-col2{ overflow:hidden;}
-.featured-box.magic{
-	background:url(../img/magic.png) left top no-repeat;
-}
-.featured-box.packaged{
-	background:url(../img/packaged.png) left top no-repeat;
-}
-.featured-box.seo{
-	background:url(../img/seo.png) left top no-repeat;
-}
 .Learn-More{
 	display:inline-block;
 	padding:0 5px 0 0;
@@ -1098,3 +1089,14 @@ border: 2px solid #fff;
 	
    
 	
+/* Iconos Font Awesome 6: las reglas antiguas fuerzan la fuente 'FontAwesome' (v4),
+   que no tiene iconos nuevos como TikTok. Estas reglas devuelven la fuente correcta
+   a todo icono marcado con fas/fab. */
+.fas, .fa-solid {
+	font-family: "Font Awesome 6 Free" !important;
+	font-weight: 900 !important;
+}
+.fab, .fa-brands {
+	font-family: "Font Awesome 6 Brands" !important;
+	font-weight: 400 !important;
+}

@@ -3,7 +3,17 @@
 <head>
 <meta name="google-site-verification" content="YtqjFTHZGiLvXFoIEqv9VLjuD_lbQNA8_3vDVJMLv2c" />
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Página complementaria (enlazada por código QR): fuera de los buscadores para no competir con el sitio del grupo -->
+  <meta name="robots" content="noindex, follow" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YNT271NSJK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YNT271NSJK');
+  </script>
 <meta name="google-site-verification" content="NVJH27O-HC-slZJcmilpHu5SJ2MFmz6fEJpca56-RLo" />
 
 <title>Manual de hechicería</title>
@@ -38,7 +48,7 @@
 
 </head>
 <body>
-   <div style="width: 100%;"><div style="position: relative; padding-bottom: 56.25%; padding-top: 0; height: 0;"><iframe title="Manual de hechisería" frameborder="0" width="1200px" height="675px" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://view.genial.ly/64e67ce19630da00115bb168" type="text/html" allowscriptaccess="always" allowfullscreen="true" scrolling="yes" allownetworking="all"></iframe> </div> </div>
-    </div>
+   <div style="width: 100%;"><div style="position: relative; padding-bottom: 56.25%; padding-top: 0; height: 0;"><iframe title="Manual de hechicería" frameborder="0" width="1200px" height="675px" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://view.genial.ly/64e67ce19630da00115bb168" type="text/html" allowscriptaccess="always" allowfullscreen="true" scrolling="yes" allownetworking="all"></iframe> </div> </div>
+   <p style="text-align:center;font-family:Montserrat,sans-serif;font-size:14px;margin:10px 0;"><a href="index.html" style="color:inherit;opacity:.85;">Un proyecto del Laboratorio Teatral D2</a></p>
 </body>
 </html>

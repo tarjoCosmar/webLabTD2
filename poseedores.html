@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Página complementaria (enlazada por código QR): fuera de los buscadores para no competir con el sitio del grupo -->
+  <meta name="robots" content="noindex, follow" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YNT271NSJK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YNT271NSJK');
+  </script>
   <title>Morona Santiago • Lector de PDF</title>
   
   <!-- Fuentes -->
@@ -10,8 +20,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   
-  <!-- PDF.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.mjs" type="module"></script>
   <!-- Font Awesome para iconos -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   
@@ -243,14 +251,20 @@
   </div>
 
   <footer>
-    Casa de la Cultura Ecuatoriana • Núcleo de Morona Santiago • Patrimonio vivo de la Amazonía
+    Casa de la Cultura Ecuatoriana • Núcleo de Morona Santiago • Patrimonio vivo de la Amazonía<br>
+    <a href="index.html" style="color:inherit;opacity:.85;">Un proyecto del Laboratorio Teatral D2</a>
   </footer>
 
   <script type="module">
     import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.mjs';
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.mjs';
 
-    const PDF_URL = 'https://corsproxy.io/?' + encodeURIComponent('https://labtd2.com/pdf/poseedores.pdf');  // ← Cambia aquí si es necesario
+    // Primero se pide el PDF al propio sitio (ruta relativa: funciona con labtd2.com y www.labtd2.com).
+    // Solo si falla se usa el proxy externo como respaldo.
+    const PDF_URLS = [
+      'pdf/poseedores.pdf',
+      'https://corsproxy.io/?' + encodeURIComponent('https://labtd2.com/pdf/poseedores.pdf')
+    ];
     const INITIAL_SCALE = 1.6;
 
     const canvas = document.getElementById('pdf-canvas');
@@ -262,35 +276,47 @@
     let pdfDoc = null;
     let currentPage = 1;
     let scale = INITIAL_SCALE;
+    let renderTask = null;
 
     async function loadPDF() {
       loading.style.display = 'flex';
-      try {
-        const loadingTask = pdfjsLib.getDocument(PDF_URL);
-        pdfDoc = await loadingTask.promise;
+      for (const url of PDF_URLS) {
+        try {
+          pdfDoc = await pdfjsLib.getDocument(url).promise;
+          break;
+        } catch (error) {
+          console.warn('No se pudo cargar el PDF desde', url, error);
+        }
+      }
+      if (pdfDoc) {
         renderPage(currentPage);
         updatePageInfo();
         prevBtn.disabled = currentPage <= 1;
         nextBtn.disabled = currentPage >= pdfDoc.numPages;
-      } catch (error) {
-        console.error('Error cargando PDF:', error);
-        alert('No se pudo cargar el documento. Verifica la URL.');
-      } finally {
-        setTimeout(() => { loading.style.display = 'none'; }, 400);
+      } else {
+        pageInfo.textContent = 'No se pudo cargar el documento. Intenta más tarde.';
       }
+      setTimeout(() => { loading.style.display = 'none'; }, 400);
     }
 
     async function renderPage(pageNum) {
+      // Si había una página dibujándose (clics rápidos o cambio de tamaño), se cancela
+      if (renderTask) renderTask.cancel();
       const page = await pdfDoc.getPage(pageNum);
+      if (pageNum !== currentPage) return; // el usuario ya pasó a otra página
       const viewport = page.getViewport({ scale });
       canvas.height = viewport.height;
       canvas.width = viewport.width;
 
-      const renderContext = {
+      renderTask = page.render({
         canvasContext: canvas.getContext('2d'),
         viewport: viewport
-      };
-      await page.render(renderContext).promise;
+      });
+      try {
+        await renderTask.promise;
+      } catch (error) {
+        if (error && error.name !== 'RenderingCancelledException') console.error(error);
+      }
     }
 
     function updatePageInfo() {
@@ -321,9 +347,11 @@
     // Cargar al iniciar
     loadPDF();
 
-    // Redimensionar
+    // Redimensionar (espera a que termine el cambio de tamaño)
+    let resizeTimer;
     window.addEventListener('resize', () => {
-      if (pdfDoc) renderPage(currentPage);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { if (pdfDoc) renderPage(currentPage); }, 250);
     });
   </script>
 </body>

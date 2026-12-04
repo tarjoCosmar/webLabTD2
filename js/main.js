@@ -1,6 +1,6 @@
-import Swiper from "https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.esm.browser.min.js";
-
-new Swiper(".swiper-container", {
+// Swiper se carga con una etiqueta <script> normal en index.html (no como módulo),
+// así el carrusel funciona también al abrir el archivo directamente en el navegador.
+if (typeof Swiper !== 'undefined' && document.querySelector('.swiper-container')) new Swiper(".swiper-container", {
     direction: 'horizontal',
     loop: true,
     slidesPerView: 2,
